@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Quran Digital - SantriKoding API</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+:root {
+    --primary-color: #C8A2C8;   /* Lilac utama */
+    --secondary-color: #f9f6fb; /* Background terang dengan nuansa ungu lembut */
+    --accent-color: #a785c8;    /* Aksen ungu lebih gelap */
+    --text-color: #3b2f4a;      /* Teks ungu tua */
+    --light-text: #fff;         /* Teks putih untuk kontras */
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(200, 162, 200, 0.3); /* Bayangan lilac */
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Scheherazade New', 'Amiri', serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232e8b57' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .search-container {
+            background-color: var(--secondary-color);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-container input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .search-container button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .search-container button:hover {
+            background-color: var(--accent-color);
+        }
+
+        .surah-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .surah-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            transition: transform 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .surah-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .surah-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .surah-info {
+            flex: 1;
+        }
+
+        .surah-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .surah-translation {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .surah-details {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .surah-details.active {
+            display: block;
+        }
+
+        .surah-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .surah-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .surah-subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 1.5rem 0;
+            color: #2b5e3b;
+        }
+
+        .ayat-list {
+            margin-top: 2rem;
+        }
+
+        .ayat-item {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+
+        .ayat-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .ayat-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+
+        .ayat-arabic {
+            font-size: 1.8rem;
+            text-align: right;
+            margin: 1rem 0;
+            line-height: 2.5;
+            font-family: 'Amiri', serif;
+        }
+
+        .ayat-latin {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .ayat-translation {
+            font-size: 1rem;
+            color: #444;
+            margin-bottom: 1rem;
+        }
+
+        .ayat-audio {
+            margin-top: 1rem;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .back-button {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .error {
+            text-align: center;
+            padding: 2rem;
+            color: #dc3545;
+            background-color: #f8d7da;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .surah-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .surah-title {
+                font-size: 1.8rem;
+            }
+            
+            .ayat-arabic {
+                font-size: 1.5rem;
+            }
+        }
+
+        .search-results {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .result-title {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .tab-container {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .surah-description {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .surah-audio {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>QuranKu - Rasyel Dev</h1>
+        <p>Baca dan dengarkan Surat Al-Quran dengan mudah</p>
+    </header>
+
+    <div class="container">
+        <div class="tab-container">
+            <div class="tab active" id="tab-surah">Daftar Surah</div>
+            <div class="tab" id="tab-search">Pencarian</div>
+        </div>
+
+        <div class="search-container" id="search-container">
+            <input type="text" id="search-input" placeholder="Masukkan kata kunci pencarian...">
+            <button id="search-button"><i class="fas fa-search"></i> Cari</button>
+        </div>
+
+        <div class="search-results" id="search-results">
+            <h3 class="result-title">Hasil Pencarian</h3>
+            <div id="results-container"></div>
+        </div>
+
+        <div class="loading" id="loading">Mengambil Data,sabar boss</div>
+        <div class="error" id="error" style="display: none;">Terjadi kesalahan saat memuat data.</div>
+
+        <div class="surah-details" id="surah-details">
+            <button class="back-button" id="back-button">
+                <i class="fas fa-arrow-left"></i> Kembali ke Daftar Surah
+            </button>
+            <div id="surah-content"></div>
+        </div>
+
+        <div class="surah-list" id="surah-list"></div>
+    </div>
+
+   <!-- Tambahkan link Font Awesome di <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer style="text-align: center; padding: 20px; background: #222; color: #fff; margin-top: 20px;">
+    <p><i class="fa-solid fa-code"></i> APLIKASI INI DIBUAT OLEH <strong>RASYEL DEV</strong></p>
+    <p><i class="fa-solid fa-hand-holding-heart"></i> TERIMA KASIH API INI DISEDIAKAN OLEH 
+        <a href="https://quran-api.santrikoding.com/" style="color: #fff; font-weight: bold;">
+            quran-api.santrikoding.com
+        </a>
+    </p>
+    <p><i class="fa-solid fa-heart" style="color: red;"></i> Semoga bermanfaat bagi kita semua</p>
+    <p>&copy; <span id="year"></span> <i class="fa-solid fa-book-quran"></i> Al-Quran Digital</p>
+</footer>
+
+<script>
+    // Tahun otomatis
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+    <script>
+        // API Base URL
+        const API_BASE_URL = 'https://quran-api.santrikoding.com/api';
+
+        // DOM Elements
+        const surahList = document.getElementById('surah-list');
+        const surahDetails = document.getElementById('surah-details');
+        const surahContent = document.getElementById('surah-content');
+        const backButton = document.getElementById('back-button');
+        const loading = document.getElementById('loading');
+        const error = document.getElementById('error');
+        const searchInput = document.getElementById('search-input');
+        const searchButton = document.getElementById('search-button');
+        const searchResults = document.getElementById('search-results');
+        const resultsContainer = document.getElementById('results-container');
+        const tabSurah = document.getElementById('tab-surah');
+        const tabSearch = document.getElementById('tab-search');
+        const searchContainer = document.getElementById('search-container');
+
+        // State
+        let allSurahs = [];
+        let currentSurah = null;
+
+        // Event Listeners
+        backButton.addEventListener('click', () => {
+            surahDetails.classList.remove('active');
+            document.getElementById('tab-search').classList.remove('active');
+            document.getElementById('tab-surah').classList.add('active');
+            searchResults.classList.remove('active');
+        });
+
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        tabSurah.addEventListener('click', () => {
+            tabSurah.classList.add('active');
+            tabSearch.classList.remove('active');
+            searchResults.classList.remove('active');
+        });
+
+        tabSearch.addEventListener('click', () => {
+            tabSearch.classList.add('active');
+            tabSurah.classList.remove('active');
+        });
+
+        // Functions
+        async function fetchSurahs() {
+            try {
+                loading.style.display = 'block';
+                error.style.display = 'none';
+                
+                const response = await fetch(`${API_BASE_URL}/surah`);
+                const data = await response.json();
+                
+                allSurahs = data;
+                renderSurahList();
+            } catch (err) {
+                console.error('Error fetching surahs:', err);
+                error.style.display = 'block';
+                error.textContent = 'Terjadi kesalahan saat memuat data surah.';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function renderSurahList() {
+            surahList.innerHTML = '';
+            
+            allSurahs.forEach(surah => {
+                const surahCard = document.createElement('div');
+                surahCard.className = 'surah-card';
+                surahCard.innerHTML = `
+                    <div class="surah-number">${surah.nomor}</div>
+                    <div class="surah-info">
+                        <div class="surah-name">${surah.nama_latin}</div>
+                        <div class="surah-translation">${surah.arti} • ${surah.jumlah_ayat} ayat</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                `;
+                
+                surahCard.addEventListener('click', () => showSurahDetails(surah.nomor));
+                surahList.appendChild(surahCard);
+            });
+        }
+
+        async function showSurahDetails(surahNumber) {
+            try {
+                loading.style.display = 'block';
+                error.style.display = 'none';
+                
+                const response = await fetch(`${API_BASE_URL}/surah/${surahNumber}`);
+                const surah = await response.json();
+                
+                currentSurah = surah;
+                surahContent.innerHTML = '';
+                
+                const header = document.createElement('div');
+                header.className = 'surah-header';
+                header.innerHTML = `
+                    <h2 class="surah-title">${surah.nama_latin}</h2>
+                    <div class="surah-subtitle">${surah.arti} • ${surah.tempat_turun.charAt(0).toUpperCase() + surah.tempat_turun.slice(1)} • ${surah.jumlah_ayat} ayat</div>
+                `;
+                surahContent.appendChild(header);
+                
+                // Add audio player for the whole surah
+                if (surah.audio) {
+                    const audioContainer = document.createElement('div');
+                    audioContainer.className = 'surah-audio';
+                    audioContainer.innerHTML = `
+                        <p>Dengarkan Surah ${surah.nama_latin}</p>
+                        <audio class="audio-player" controls style="width: 100%; max-width: 400px; margin-top: 10px;">
+                            <source src="${surah.audio}" type="audio/mpeg">
+                            Browser Anda tidak mendukung elemen audio.
+                        </audio>
+                    `;
+                    surahContent.appendChild(audioContainer);
+                }
+                
+                // Add surah description
+                if (surah.deskripsi) {
+                    const description = document.createElement('div');
+                    description.className = 'surah-description';
+                    description.innerHTML = surah.deskripsi;
+                    surahContent.appendChild(description);
+                }
+                
+                // Add Bismillah for all surahs except At-Taubah
+                if (surah.nomor !== 9) {
+                    const bismillah = document.createElement('div');
+                    bismillah.className = 'bismillah';
+                    bismillah.textContent = 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ';
+                    surahContent.appendChild(bismillah);
+                }
+                
+                const ayatList = document.createElement('div');
+                ayatList.className = 'ayat-list';
+                
+                surah.ayat.forEach(verse => {
+                    const ayatItem = document.createElement('div');
+                    ayatItem.className = 'ayat-item';
+                    ayatItem.innerHTML = `
+                        <div>
+                            <span class="ayat-number">${verse.nomor}</span>
+                            <span>Ayat ${verse.nomor}</span>
+                        </div>
+                        <div class="ayat-arabic">${verse.ar}</div>
+                        <div class="ayat-latin">${verse.tr}</div>
+                        <div class="ayat-translation">${verse.idn}</div>
+                    `;
+                    
+                    ayatList.appendChild(ayatItem);
+                });
+                
+                surahContent.appendChild(ayatList);
+                
+                surahDetails.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                console.error('Error fetching surah details:', err);
+                error.style.display = 'block';
+                error.textContent = 'Terjadi kesalahan saat memuat detail surah.';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function performSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            
+            if (query.length < 2) {
+                alert('Masukkan minimal 2 karakter untuk pencarian');
+                return;
+            }
+            
+            // Since the API doesn't have a search endpoint, we'll search in the surah names and translations we have
+            const filteredSurahs = allSurahs.filter(surah => {
+                return (
+                    surah.nama_latin.toLowerCase().includes(query) ||
+                    surah.arti.toLowerCase().includes(query)
+                );
+            });
+            
+            displaySearchResults(filteredSurahs, query);
+        }
+
+        function displaySearchResults(results, query) {
+            searchResults.classList.add('active');
+            resultsContainer.innerHTML = '';
+            
+            if (results.length === 0) {
+                resultsContainer.innerHTML = `<p>Tidak ditemukan hasil untuk "${query}"</p>`;
+                return;
+            }
+            
+            const resultsTitle = document.createElement('h3');
+            resultsTitle.textContent = `Ditemukan ${results.length} hasil untuk "${query}"`;
+            resultsContainer.appendChild(resultsTitle);
+            
+            results.forEach(surah => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'surah-card';
+                resultItem.innerHTML = `
+                    <div class="surah-number">${surah.nomor}</div>
+                    <div class="surah-info">
+                        <div class="surah-name">${surah.nama_latin}</div>
+                        <div class="surah-translation">${surah.arti} • ${surah.jumlah_ayat} ayat</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                `;
+                
+                resultItem.addEventListener('click', () => {
+                    showSurahDetails(surah.nomor);
+                    searchResults.classList.remove('active');
+                });
+                
+                resultsContainer.appendChild(resultItem);
+            });
+            
+            tabSearch.classList.add('active');
+            tabSurah.classList.remove('active');
+        }
+
+        // Initialize the app
+        fetchSurahs();
+    </script>
+</body>
+  </html>
